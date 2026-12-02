@@ -6,9 +6,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dr. PAN Fei's personal webpage</title>
 
-
-	  <style>
-/* ---------- 极简紧凑：虚线框紧贴内容 ---------- */
+<style>
+/* ============================================================
+   Shared calculator styles
+   ============================================================ */
 .calc-container {
   border: 1px dashed #333;
   padding: 8px 12px;
@@ -16,141 +17,107 @@
   max-width: 100%;
   box-sizing: border-box;
 }
-
-/* 大部分元素继承页面字体 */
 .calc-container,
-.calc-container * {
-  font-size: inherit;
-  font-family: inherit;
-}
-
-/* 唯独按钮和下拉框使用 sans-serif */
+.calc-container * { font-size: inherit; font-family: inherit; }
 .calc-container .btn,
-.calc-container select {
-  font-family: sans-serif;
-}
+.calc-container select { font-family: sans-serif; }
 
-.calc-container h2 {
-  font-weight: 600;
-  margin: 0 0 2px 0;
-}
+.calc-container h2 { font-weight: 600; margin: 0 0 2px 0; }
 .calc-container .sub {
-  color: #555;
-  margin-bottom: 8px;
-  padding-bottom: 4px;
-  border-bottom: 1px solid #eee;
+  color: #555; margin-bottom: 8px; padding-bottom: 4px; border-bottom: 1px solid #eee;
 }
-
-.calc-container .field {
-  margin-bottom: 6px;
-}
-.calc-container label {
-  font-weight: 500;
-  display: block;
-  margin-bottom: 2px;
-}
+.calc-container .field { margin-bottom: 6px; }
+.calc-container label { font-weight: 500; display: block; margin-bottom: 2px; }
 .calc-container .input-row {
-  display: flex;
-  align-items: center;
-  border: 1px solid #ccc;
-  padding: 0 8px;
-  background: #fafafa;
+  display: flex; align-items: center; border: 1px solid #ccc; padding: 0 8px; background: #fafafa;
 }
-.calc-container .input-row:focus-within {
-  border-color: #888;
-  background: #fff;
-}
-.calc-container .input-row span {
-  color: #555;
-  margin-right: 6px;
-}
+.calc-container .input-row:focus-within { border-color: #888; background: #fff; }
+.calc-container .input-row span { color: #555; margin-right: 6px; white-space: nowrap; }
 .calc-container .input-row input,
 .calc-container .input-row select {
-  width: 100%;
-  padding: 4px 0;
-  border: none;
-  background: transparent;
-  outline: none;
-  font: inherit;
+  width: 100%; padding: 4px 0; border: none; background: transparent; outline: none;
+  font: inherit; min-width: 0;
 }
-/* 确保 select 也应用 sans-serif（会被上面的 .calc-container select 覆盖） */
-.calc-container .input-row select {
-  font-family: sans-serif;
-}
-.calc-container .input-row input[type="number"] {
-  -moz-appearance: textfield;
-}
+.calc-container .input-row select { font-family: sans-serif; }
+.calc-container .input-row input[type="number"] { -moz-appearance: textfield; }
 .calc-container .input-row input::-webkit-outer-spin-button,
-.calc-container .input-row input::-webkit-inner-spin-button {
-  -webkit-appearance: none;
-  margin: 0;
-}
-.calc-container .hint {
-  color: #888;
-  font-size: 0.9em;
-  margin-top: 1px;
-}
+.calc-container .input-row input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.calc-container .input-row input[type="date"] { min-width: 0; }
+.calc-container .hint { color: #888; font-size: 0.9em; margin-top: 1px; }
 
 .calc-container .btn {
-  width: 100%;
-  padding: 6px;
-  background: #f0f0f0;
-  border: 1px solid #aaa;
-  font-weight: 600;
-  cursor: pointer;
-  margin-top: 6px;
-  font-family: sans-serif; /* 显式声明，确保生效 */
+  width: 100%; padding: 6px; background: #f0f0f0; border: 1px solid #aaa;
+  font-weight: 600; cursor: pointer; margin-top: 6px; font-family: sans-serif;
 }
-.calc-container .btn:hover {
-  background: #e0e0e0;
-}
+.calc-container .btn:hover { background: #e0e0e0; }
 
 .calc-container .result-box {
-  margin-top: 8px;
-  padding: 6px 0;
-  border-top: 1px solid #eee;
-  display: none;
+  margin-top: 8px; padding: 6px 0; border-top: 1px solid #eee; display: none;
 }
 .calc-container .result-box.show { display: block; }
 .calc-container .result-item {
-  display: flex;
-  justify-content: space-between;
-  padding: 2px 0;
-  border-bottom: 1px dotted #ddd;
+  display: flex; justify-content: space-between; padding: 2px 0; border-bottom: 1px dotted #ddd;
 }
 .calc-container .result-item:last-child { border-bottom: none; }
-.calc-container .result-item .label {
-  color: #333;
-}
-.calc-container .result-item .value {
-  font-weight: 700;
-}
-.calc-container .result-item .value.highlight {
-  color: #c00;
-}
+.calc-container .result-item .label { color: #333; }
+.calc-container .result-item .value { font-weight: 700; }
+.calc-container .result-item .value.highlight { color: #c00; }
+.calc-container .result-item .value.ok { color: #15803d; }
+.calc-container .result-item .value.bad { color: #b91c1c; }
+
 .calc-container .footnote {
-  margin-top: 4px;
-  color: #666;
-  text-align: center;
-  font-size: 0.9em;
+  margin-top: 4px; color: #666; text-align: center; font-size: 0.9em;
 }
+
+.calc-container table { width: 100%; border-collapse: collapse; margin-top: 6px; font-size: 0.85em; }
+.calc-container th,
+.calc-container td {
+  border-bottom: 1px dotted #ddd; padding: 3px 4px; text-align: left; vertical-align: top;
+  word-wrap: break-word; overflow-wrap: break-word;
+}
+.calc-container th {
+  font-weight: 600; color: #333; border-bottom: 1px solid #aaa;
+}
+.calc-container td.num,
+.calc-container th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.calc-container .section-title { margin: 10px 0 2px 0; font-weight: 600; }
+.calc-container .muted { color: #666; font-size: 0.85em; }
+
+/* Side-by-side row */
+.calc-row {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: start; margin: 6px 0;
+}
+.calc-row > .calc-container { min-width: 0; margin: 0; }
+@media (max-width: 1000px) { .calc-row { grid-template-columns: 1fr; } }
+
+/* Full-width cycle-detail sections */
+.cycle-section { display: none; }
+.cycle-section.show { display: block; }
+.cycle-section .cycle-table { width: 100%; font-size: 0.82em; }
+.cycle-section .cycle-table th,
+.cycle-section .cycle-table td {
+  border-bottom: 1px dotted #ddd; padding: 4px 6px; vertical-align: top;
+}
+.cycle-section .cycle-table th { border-bottom: 1px solid #aaa; }
+.cycle-section .daily-cell {
+  max-height: 260px; overflow-y: auto; line-height: 1.5; font-size: 0.95em;
+}
+.cycle-section .daily-cell div { padding: 1px 0; }
+.cycle-section .marker { color: #b45309; }
+.cycle-section .cycle-row td { border-top: 1px solid #ddd; }
+.cycle-section .grand-total td { border-top: 2px solid #333; font-weight: 700; }
 </style>
-	  
-  </head>
+</head>
 
-  <body>
+<body>
     <h1>路漫漫其修远兮，吾将上下而求索</h1>
-
     <h2>About Me</h2>
     <p>Hi there, my name is PAN Fei (潘飛/潘飞). I am an Assistant Professor at Lingnan University, Hong Kong, China. My research focuses on artificial intelligence, robotics, and biomedical engineering. This is my personal webpage where I share updates about my work and interests.</p>
-
     <h2>Publications</h2>
     <p>Please vist <a href="https://scholars.ln.edu.hk/en/persons/fei-pan">Lingnan Scholar</a>, or <a href="https://scholars.cityu.edu.hk/en/persons/fei-pan(a36cc65c-c3b2-4d60-b3f3-395561f706d5).html">CityU Scholar</a>, or <a href="https://www.researchgate.net/profile/Fei-Pan-12">ResearchGate</a>
-	</p>
-
+    </p>
     <h2>Join My Research Team</h2>
     <p>I am seeking self-motivated PhD students. If you are passionate about <strong>research</strong> and eager to contribute to exciting projects, I encourage you to apply. For more details, please check the <a href="LU_PhD_Recruitment_Notice.pdf">recruitment announcement</a>. </p>
-
     <h2>Resources</h2>
     <ul>
       <li>
@@ -165,184 +132,920 @@
         <li>makeglossaries thesis</li>
         <li>xelatex --shell-escape thesis.tex</li>
         <li>xelatex --shell-escape thesis.tex</li>
-      </ul>
-      These commands will ensure proper compilation of the document, including references and glossaries.
+      </ul> These commands will ensure proper compilation of the document, including references and glossaries.
     </ul>
-
+    
+    
     <!-- ============ 新增 Tools 分区，内含 ITF 计算器 ============ -->
     <h2>Tools</h2>
-    <div class="calc-container">
-      <h2>ITF Project Budget Calculator</h2>
-      <div class="sub">Dynamic calculation based on three modes &bull; Adjustable sponsorship &amp; admin rates</div>
+    
+<!-- ============================================================
+     ITF Project Budget Calculator (unchanged)
+     ============================================================ -->
+<div class="calc-container">
+  <h2>ITF Project Budget Calculator</h2>
+  <div class="sub">Dynamic calculation based on three modes &bull; Adjustable sponsorship &amp; admin rates</div>
 
-      <!-- 输入区 -->
-      <div class="field">
-        <label for="mode">Mode</label>
-        <div class="input-row">
-          <span>Mode</span>
-          <select id="mode">
-            <option value="1">1: Known Pure R&amp;D Cost (C)</option>
-            <option value="2">2: Known Total Project Cost (T)</option>
-            <option value="3">3: Known ITF Total Requested</option>
-          </select>
-        </div>
+  <div class="field">
+    <label for="mode">Mode</label>
+    <div class="input-row">
+      <span>Mode</span>
+      <select id="mode">
+        <option value="1">1: Known Pure R&amp;D Cost (C)</option>
+        <option value="2">2: Known Total Project Cost (T)</option>
+        <option value="3">3: Known ITF Total Requested</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="field">
+    <label for="amount">Base Amount</label>
+    <div class="input-row">
+      <span>$</span>
+      <input type="number" id="amount" placeholder="Enter amount" step="0.01" value="3010000">
+    </div>
+    <div class="hint">Corresponds to the selected mode</div>
+  </div>
+
+  <div class="field">
+    <label for="sponsor">Industry Sponsorship Rate (%)</label>
+    <div class="input-row">
+      <span>%</span>
+      <input type="number" id="sponsor" placeholder="e.g. 10" step="0.1" value="10">
+    </div>
+  </div>
+
+  <div class="field">
+    <label for="admin">Administrative Overhead Rate (%)</label>
+    <div class="input-row">
+      <span>%</span>
+      <input type="number" id="admin" placeholder="e.g. 15" step="0.1" value="15">
+    </div>
+  </div>
+
+  <button class="btn" onclick="calculateITF()">Calculate Budget</button>
+
+  <div id="itfResult" class="result-box">
+    <div class="result-item"><span class="label">1. Pure R&amp;D Cost (C)</span><span class="value" id="res1">--</span></div>
+    <div class="result-item"><span class="label">2. Total Project Cost (T)</span><span class="value" id="res2">--</span></div>
+    <div class="result-item"><span class="label">3. Industry Sponsorship (S)</span><span class="value" id="res3">--</span></div>
+    <div class="result-item"><span class="label">4. ITF Pure R&amp;D Funding (F_net)</span><span class="value" id="res4">--</span></div>
+    <div class="result-item"><span class="label">5. Administrative Overhead (A)</span><span class="value" id="res5">--</span></div>
+    <div class="result-item"><span class="label">6. Total ITF Requested</span><span class="value highlight" id="res6">--</span></div>
+    <div class="footnote" id="rateInfo">Current parameters: Sponsorship 10% · Admin Rate 15%</div>
+  </div>
+</div>
+
+<!-- ============================================================
+     TWO RA CALCULATORS — SIDE BY SIDE
+     ============================================================ -->
+<div class="calc-row">
+
+  <!-- ============ Calculator 2: Salary per Cycle ============ -->
+  <div class="calc-container">
+    <h2>Part-time RA Schedule Calculator</h2>
+    <div class="sub">Cycle-based (16th → 15th) &bull; Sunday off, Saturday works &bull; salary prorated by employed days &bull; 1h or 0.5h granularity</div>
+
+    <div class="field">
+      <label for="raStart">Start Date</label>
+      <div class="input-row"><input type="date" id="raStart" value="2027-01-01"></div>
+    </div>
+
+    <div class="field">
+      <label for="raEnd">End Date</label>
+      <div class="input-row"><input type="date" id="raEnd" value="2027-06-30"></div>
+    </div>
+
+    <div class="field">
+      <label for="raSalary">Target Salary per Cycle</label>
+      <div class="input-row">
+        <span>$</span>
+        <input type="number" id="raSalary" step="1" value="3000">
       </div>
+      <div class="hint">Full 16th→15th cycles receive this amount; partial cycles prorated by employed / cycle days.</div>
+    </div>
 
-      <div class="field">
-        <label for="amount">Base Amount</label>
-        <div class="input-row">
-          <span>$</span>
-          <input type="number" id="amount" placeholder="Enter amount" step="0.01" value="3010000">
-        </div>
-        <div class="hint">Corresponds to the selected mode</div>
-      </div>
-
-      <div class="field">
-        <label for="sponsor">Industry Sponsorship Rate (%)</label>
-        <div class="input-row">
-          <span>%</span>
-          <input type="number" id="sponsor" placeholder="e.g. 10" step="0.1" value="10">
-        </div>
-      </div>
-
-      <div class="field">
-        <label for="admin">Administrative Overhead Rate (%)</label>
-        <div class="input-row">
-          <span>%</span>
-          <input type="number" id="admin" placeholder="e.g. 15" step="0.1" value="15">
-        </div>
-      </div>
-
-      <button class="btn" onclick="calculate()">Calculate Budget</button>
-
-      <!-- 结果区 -->
-      <div id="result" class="result-box">
-        <div class="result-item">
-          <span class="label">1. Pure R&amp;D Cost (C)</span>
-          <span class="value" id="res1">--</span>
-        </div>
-        <div class="result-item">
-          <span class="label">2. Total Project Cost (T)</span>
-          <span class="value" id="res2">--</span>
-        </div>
-        <div class="result-item">
-          <span class="label">3. Industry Sponsorship (S)</span>
-          <span class="value" id="res3">--</span>
-        </div>
-        <div class="result-item">
-          <span class="label">4. ITF Pure R&amp;D Funding (F_net)</span>
-          <span class="value" id="res4">--</span>
-        </div>
-        <div class="result-item">
-          <span class="label">5. Administrative Overhead (A)</span>
-          <span class="value" id="res5">--</span>
-        </div>
-        <div class="result-item">
-          <span class="label">6. Total ITF Requested</span>
-          <span class="value highlight" id="res6">--</span>
-        </div>
-        <div class="footnote" id="rateInfo">Current parameters: Sponsorship 10% · Admin Rate 15%</div>
+    <div class="field">
+      <label for="raMinWage">Minimum Hourly Wage</label>
+      <div class="input-row">
+        <span>$</span>
+        <input type="number" id="raMinWage" step="0.1" value="43.1">
       </div>
     </div>
+
+    <div class="field">
+      <label for="raWeekCap">Weekly Hour Cap</label>
+      <div class="input-row">
+        <span>h</span>
+        <input type="number" id="raWeekCap" step="0.1" value="16.5">
+      </div>
+      <div class="hint">Checked against any rolling 7-day window.</div>
+    </div>
+
+    <div class="field">
+      <label for="raMonthCap">Cycle Hour Cap</label>
+      <div class="input-row">
+        <span>h</span>
+        <input type="number" id="raMonthCap" step="1" value="68">
+      </div>
+      <div class="hint">Applies to each 16th→15th payroll cycle.</div>
+    </div>
+
+    <div class="field">
+      <label for="raStep">Hour Granularity</label>
+      <div class="input-row">
+        <select id="raStep">
+          <option value="1" selected>1 hour (integer)</option>
+          <option value="0.5">0.5 hour</option>
+        </select>
+      </div>
+      <div class="hint">With integer hours, a 16.5h weekly cap effectively means 16h. Choose 0.5h to use 16.5h.</div>
+    </div>
+
+    <button class="btn" onclick="calculateRAAndShow()">Calculate Schedule</button>
+    <button class="btn" id="raToggleBtn" onclick="toggleRA()">Show Breakdown</button>
+    <button class="btn" id="raCycleToggleBtn" onclick="toggleRACycles()">Show Daily Details (16th → 15th)</button>
+
+    <div id="raResult" class="result-box">
+      <div class="result-item">
+        <span class="label">Employment Period</span>
+        <span class="value" id="raPeriod">--</span>
+      </div>
+      <div class="result-item">
+        <span class="label">Total Salary</span>
+        <span class="value" id="raTotalSalary">--</span>
+      </div>
+      <div class="result-item">
+        <span class="label">Total Hours</span>
+        <span class="value" id="raTotalHours">--</span>
+      </div>
+      <div class="result-item">
+        <span class="label">Overall Average Hourly Wage</span>
+        <span class="value highlight" id="raAvgWage">--</span>
+      </div>
+      <div class="result-item">
+        <span class="label">Max Hours in Any Rolling 7 Days</span>
+        <span class="value" id="raMaxWindow">--</span>
+      </div>
+
+      <div class="section-title">Payroll Cycle Breakdown (16th → 15th)</div>
+      <table>
+        <thead>
+          <tr>
+            <th>Cycle</th>
+            <th class="num">Employed / Cycle Days</th>
+            <th class="num">Cycle Salary</th>
+            <th class="num">Cycle Hour Cap</th>
+            <th class="num">Assigned Hours</th>
+            <th class="num">Cycle Hourly Wage</th>
+          </tr>
+        </thead>
+        <tbody id="raMonthBody"></tbody>
+      </table>
+
+      <div class="section-title">Rolling 7-Day Windows (from employment start date)</div>
+      <table>
+        <thead>
+          <tr>
+            <th>Window (start → end)</th>
+            <th class="num">Total Hours</th>
+            <th>Daily Hours</th>
+          </tr>
+        </thead>
+        <tbody id="raWeekBody"></tbody>
+      </table>
+      <div class="muted">Sunday is a rest day. Saturday and other weekdays may work. Each window starts on the employment start date and shifts forward by 7 days.</div>
+
+      <div class="footnote" id="raNote"></div>
+    </div>
+  </div>
+
+  <!-- ============ Calculator 3: Fixed Hourly Rate ============ -->
+  <div class="calc-container">
+    <h2>Part-time RA Payroll Calculator — Fixed Hourly Rate</h2>
+    <div class="sub">Cycle-based (16th → 15th) &bull; one fixed hourly rate &bull; Sunday off, Saturday works &bull; cycle cap</div>
+
+    <div class="field">
+      <label for="fxStart">Start Date</label>
+      <div class="input-row"><input type="date" id="fxStart" value="2027-01-01"></div>
+    </div>
+
+    <div class="field">
+      <label for="fxEnd">End Date</label>
+      <div class="input-row"><input type="date" id="fxEnd" value="2027-06-30"></div>
+    </div>
+
+    <div class="field">
+      <label for="fxWage">Fixed Hourly Wage</label>
+      <div class="input-row">
+        <span>$</span>
+        <input type="number" id="fxWage" step="0.1" value="44.12">
+      </div>
+      <div class="hint">Must be at least $43.1.</div>
+    </div>
+
+    <div class="field">
+      <label for="fxWeekCap">Weekly Hour Cap</label>
+      <div class="input-row">
+        <span>h</span>
+        <input type="number" id="fxWeekCap" step="0.1" value="16.5">
+      </div>
+      <div class="hint">Checked against any rolling 7-day window.</div>
+    </div>
+
+    <div class="field">
+      <label for="fxMonthCap">Cycle Hour Cap</label>
+      <div class="input-row">
+        <span>h</span>
+        <input type="number" id="fxMonthCap" step="1" value="68">
+      </div>
+      <div class="hint">Applies to each 16th→15th payroll cycle.</div>
+    </div>
+
+    <div class="field">
+      <label for="fxStep">Hour Granularity</label>
+      <div class="input-row">
+        <select id="fxStep">
+          <option value="1" selected>1 hour (integer)</option>
+          <option value="0.5">0.5 hour</option>
+        </select>
+      </div>
+      <div class="hint">With integer hours, a 16.5h weekly cap effectively means 16h. Choose 0.5h to use 16.5h.</div>
+    </div>
+
+    <button class="btn" onclick="calculateFixedPayrollAndShow()">Calculate Payroll</button>
+    <button class="btn" id="fxToggleBtn" onclick="toggleFX()">Show Breakdown</button>
+    <button class="btn" id="fxCycleToggleBtn" onclick="toggleFXCycles()">Show Daily Details (16th → 15th)</button>
+
+    <div id="fxResult" class="result-box">
+      <div class="result-item">
+        <span class="label">Employment Period</span>
+        <span class="value" id="fxPeriod">--</span>
+      </div>
+      <div class="result-item">
+        <span class="label">Fixed Hourly Wage</span>
+        <span class="value" id="fxWageOut">--</span>
+      </div>
+      <div class="result-item">
+        <span class="label">Total Hours</span>
+        <span class="value" id="fxTotalHours">--</span>
+      </div>
+      <div class="result-item">
+        <span class="label">Total Payroll</span>
+        <span class="value highlight" id="fxTotalPay">--</span>
+      </div>
+      <div class="result-item">
+        <span class="label">Average Payroll per Cycle</span>
+        <span class="value" id="fxAvgMonthly">--</span>
+      </div>
+      <div class="result-item">
+        <span class="label">Max Hours in Any Rolling 7 Days</span>
+        <span class="value" id="fxMaxWindow">--</span>
+      </div>
+
+      <div class="section-title">Payroll Cycle Breakdown (16th → 15th)</div>
+      <table>
+        <thead>
+          <tr>
+            <th>Cycle</th>
+            <th class="num">Employed / Cycle Days</th>
+            <th class="num">Assigned Hours</th>
+            <th class="num">Cycle Cap</th>
+            <th class="num">Cycle Payroll</th>
+            <th class="num">Within Cap</th>
+          </tr>
+        </thead>
+        <tbody id="fxMonthBody"></tbody>
+      </table>
+
+      <div class="section-title">Rolling 7-Day Windows (from employment start date)</div>
+      <table>
+        <thead>
+          <tr>
+            <th>Window (start → end)</th>
+            <th class="num">Total Hours</th>
+            <th>Daily Hours</th>
+          </tr>
+        </thead>
+        <tbody id="fxWeekBody"></tbody>
+      </table>
+      <div class="muted">Sunday is a rest day. Saturday and other weekdays may work. Each window starts on the employment start date and shifts forward by 7 days.</div>
+
+      <div class="footnote" id="fxNote"></div>
+    </div>
+  </div>
+
+</div><!-- /.calc-row -->
+
+<!-- ============================================================
+     FULL-WIDTH DAILY-DETAIL SECTIONS
+     ============================================================ -->
+<div id="raCycleSection" class="calc-container cycle-section">
+  <h2>Daily Hours per Payroll Cycle — Salary-Based</h2>
+  <div class="sub">Finance office view &bull; Every day shown &bull; <span class="marker">*</span> = outside contract period (0 hours)</div>
+  <table class="cycle-table">
+    <thead>
+      <tr>
+        <th style="width: 28%;">Payroll Cycle</th>
+        <th class="num" style="width: 10%;">Total Hours</th>
+        <th>Daily Hours</th>
+      </tr>
+    </thead>
+    <tbody id="raCycleBody"></tbody>
+  </table>
+  <div class="footnote" id="raCycleNote"></div>
+</div>
+
+<div id="fxCycleSection" class="calc-container cycle-section">
+  <h2>Daily Hours per Payroll Cycle — Fixed Hourly Rate</h2>
+  <div class="sub">Finance office view &bull; Every day shown &bull; <span class="marker">*</span> = outside contract period (0 hours)</div>
+  <table class="cycle-table">
+    <thead>
+      <tr>
+        <th style="width: 28%;">Payroll Cycle</th>
+        <th class="num" style="width: 10%;">Total Hours</th>
+        <th>Daily Hours</th>
+      </tr>
+    </thead>
+    <tbody id="fxCycleBody"></tbody>
+  </table>
+  <div class="footnote" id="fxCycleNote"></div>
+</div>
 
     <h2>Contact Information</h2> Email: fei.pan@LN.edu.hk <br>Tel: +852 2616 8526</br>
     <p>Feel free to reach out with any questions or inquiries.</p>
 
-    <!-- ============ 计算器 JavaScript ============ -->
-    <script>
-      // Core calculation function (identical logic to Python version)
-      function calculate_itf_dynamic(mode, amount, sponsorship_rate, admin_rate) {
-        let pure_rd_cost, total_project_cost, industry_sponsorship;
-        let net_itf_funding, admin_overhead, itf_total_requested;
+<!-- ============================================================
+     JavaScript
+     ============================================================ -->
+<script>
+/* ============================================================
+   Shared helpers
+   ============================================================ */
+function parseDate(str) {
+  const [y, m, d] = str.split('-').map(Number);
+  return new Date(y, m - 1, d);
+}
+function fmtDate(d) {
+  return d.getFullYear() + '-' +
+    String(d.getMonth() + 1).padStart(2, '0') + '-' +
+    String(d.getDate()).padStart(2, '0');
+}
+function addDays(d, n) {
+  const x = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+  x.setDate(x.getDate() + n);
+  return x;
+}
+function roundTo(v, step) { return Math.round(v / step) * step; }
+function fmtMoney(v) {
+  return '$ ' + v.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+}
+function fmtHours(v) { return (Math.round(v * 100) / 100) + ' h'; }
+const WEEKDAY_NAMES = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 
-        if (mode === 1) {
-          pure_rd_cost = amount;
-          total_project_cost = pure_rd_cost * (1 + admin_rate) / (1 + admin_rate * sponsorship_rate);
-          industry_sponsorship = total_project_cost * sponsorship_rate;
-          net_itf_funding = pure_rd_cost - industry_sponsorship;
-          admin_overhead = net_itf_funding * admin_rate;
-          itf_total_requested = net_itf_funding + admin_overhead;
-        } else if (mode === 2) {
-          total_project_cost = amount;
-          industry_sponsorship = total_project_cost * sponsorship_rate;
-          itf_total_requested = total_project_cost - industry_sponsorship;
-          net_itf_funding = itf_total_requested / (1 + admin_rate);
-          admin_overhead = net_itf_funding * admin_rate;
-          pure_rd_cost = total_project_cost - admin_overhead;
-        } else if (mode === 3) {
-          itf_total_requested = amount;
-          net_itf_funding = itf_total_requested / (1 + admin_rate);
-          admin_overhead = net_itf_funding * admin_rate;
-          total_project_cost = itf_total_requested / (1 - sponsorship_rate);
-          industry_sponsorship = total_project_cost * sponsorship_rate;
-          pure_rd_cost = total_project_cost - admin_overhead;
-        } else {
-          return null;
-        }
+/* ============================================================
+   Pattern builder (Sun = 0, Sat–Mon–Fri distribution, remainder → Sat first)
+   ============================================================ */
+function buildPattern(weeklyCap, step) {
+  const result = [0, 0, 0, 0, 0, 0, 0]; // Sun … Sat
+  const order = [6, 1, 2, 3, 4, 5];    // Sat → Mon..Fri
+  const workDays = order.length;
+  const perDay = Math.floor(weeklyCap / workDays / step) * step;
+  let remainder = roundTo(weeklyCap - perDay * workDays, step);
 
-        return {
-          "1. Pure R&D Cost (C)": pure_rd_cost,
-          "2. Total Project Cost (T)": total_project_cost,
-          "3. Industry Sponsorship (S)": industry_sponsorship,
-          "4. ITF Pure R&D Funding (F_net)": net_itf_funding,
-          "5. Administrative Overhead (A)": admin_overhead,
-          "6. Total ITF Requested": itf_total_requested
-        };
+  for (const dow of order) {
+    let h = perDay;
+    if (remainder >= step - 1e-9) {
+      h += step;
+      remainder = roundTo(remainder - step, step);
+    }
+    result[dow] = roundTo(h, step);
+  }
+  return result;
+}
+
+/* ============================================================
+   Enumerate payroll cycles overlapping [start, end].
+   Each cycle: 16th of a month → 15th of next month.
+   Only cycles with ≥ 1 employed day are returned.
+   ============================================================ */
+function getCycleBounds(start, end) {
+  const cycles = [];
+  let cycleStart;
+  if (start.getDate() >= 16) {
+    cycleStart = new Date(start.getFullYear(), start.getMonth(), 16);
+  } else {
+    cycleStart = new Date(start.getFullYear(), start.getMonth() - 1, 16);
+  }
+
+  while (cycleStart <= end) {
+    const cycleEnd = new Date(cycleStart.getFullYear(), cycleStart.getMonth() + 1, 15);
+
+    let employedDays = 0;
+    let totalDays = 0;
+    let cursor = new Date(cycleStart);
+    while (cursor <= cycleEnd) {
+      totalDays++;
+      if (cursor >= start && cursor <= end) employedDays++;
+      cursor = addDays(cursor, 1);
+    }
+
+    if (employedDays > 0) {
+      cycles.push({
+        start: new Date(cycleStart),
+        end: new Date(cycleEnd),
+        employedDays,
+        totalDays
+      });
+    }
+
+    cycleStart = new Date(cycleStart.getFullYear(), cycleStart.getMonth() + 1, 16);
+  }
+  return cycles;
+}
+
+/* ============================================================
+   Trim hours in a cycle to its cap (from end of cycle backwards).
+   Mutates `cyc.days` in place.
+   ============================================================ */
+function trimCycle(cyc, step) {
+  let excess = roundTo(cyc.assignedHours - cyc.hoursCap, step);
+  if (excess <= 0) return;
+  for (let i = cyc.days.length - 1; i >= 0 && excess > 0; i--) {
+    const day = cyc.days[i];
+    while (day.hours > 0 && excess > 0) {
+      const cut = Math.min(day.hours, step);
+      day.hours = roundTo(day.hours - cut, step);
+      excess = roundTo(excess - cut, step);
+      cyc.assignedHours = roundTo(cyc.assignedHours - cut, step);
+    }
+  }
+}
+
+/* ============================================================
+   Render rolling 7-day windows (anchored to start date)
+   ============================================================ */
+function renderRollingWindows(tbodyId, start, end, days, step) {
+  const weekBody = document.getElementById(tbodyId);
+  if (!weekBody) return;
+  weekBody.innerHTML = '';
+
+  let chunkStart = new Date(start);
+  while (chunkStart <= end) {
+    const candidate = addDays(chunkStart, 6);
+    const chunkEnd = candidate > end ? new Date(end) : candidate;
+
+    const chunkDays = days.filter(d => d.date >= chunkStart && d.date <= chunkEnd);
+    if (chunkDays.length === 0) break;
+
+    const chunkTotal = roundTo(chunkDays.reduce((s, d) => s + d.hours, 0), step);
+    const startWd = WEEKDAY_NAMES[chunkStart.getDay()];
+    const endWd = WEEKDAY_NAMES[chunkEnd.getDay()];
+    const detail = chunkDays.map(d =>
+      WEEKDAY_NAMES[d.date.getDay()] + ' ' + d.hours + 'h'
+    ).join(' · ');
+
+    const tr = document.createElement('tr');
+    tr.innerHTML =
+      '<td>' + fmtDate(chunkStart) + ' (' + startWd + ') → ' +
+      fmtDate(chunkEnd) + ' (' + endWd + ')</td>' +
+      '<td class="num">' + chunkTotal + ' h</td>' +
+      '<td>' + detail + '</td>';
+    weekBody.appendChild(tr);
+
+    chunkStart = addDays(chunkStart, 7);
+  }
+}
+
+/* ============================================================
+   Render daily-detail table for cycles
+   ============================================================ */
+function renderPayrollCycles(tbodyId, noteId, cycles, days, step, cycleCap) {
+  const tbody = document.getElementById(tbodyId);
+  const note = document.getElementById(noteId);
+  if (!tbody) return;
+  tbody.innerHTML = '';
+
+  const hoursMap = new Map();
+  for (const d of days) hoursMap.set(fmtDate(d.date), d.hours);
+
+  let grandTotal = 0;
+
+  for (let idx = 0; idx < cycles.length; idx++) {
+    const cyc = cycles[idx];
+    const entries = [];
+    let cursor = new Date(cyc.start);
+    let cycleTotal = 0;
+    while (cursor <= cyc.end) {
+      const key = fmtDate(cursor);
+      const inContract = hoursMap.has(key);
+      const h = inContract ? hoursMap.get(key) : 0;
+      cycleTotal = roundTo(cycleTotal + h, step);
+      entries.push({ date: new Date(cursor), hours: h, inContract });
+      cursor = addDays(cursor, 1);
+    }
+    grandTotal = roundTo(grandTotal + cycleTotal, step);
+
+    /* Compress consecutive identical runs */
+    const groups = [];
+    let g = null;
+    for (const e of entries) {
+      if (g && g.hours === e.hours && g.inContract === e.inContract) {
+        g.to = e.date; g.count++;
+      } else {
+        if (g) groups.push(g);
+        g = { hours: e.hours, from: e.date, to: e.date, count: 1, inContract: e.inContract };
       }
+    }
+    if (g) groups.push(g);
 
-      // UI interaction
-      function calculate() {
-        const mode = parseInt(document.getElementById('mode').value);
-        const amount = parseFloat(document.getElementById('amount').value);
-        let sponsorRate = parseFloat(document.getElementById('sponsor').value);
-        let adminRate = parseFloat(document.getElementById('admin').value);
-
-        if (isNaN(amount) || amount <= 0) {
-          alert('Please enter a valid base amount (greater than 0).');
-          return;
-        }
-        if (isNaN(sponsorRate) || sponsorRate < 0) sponsorRate = 0;
-        if (isNaN(adminRate) || adminRate < 0) adminRate = 0;
-
-        const s = sponsorRate / 100;
-        const a = adminRate / 100;
-
-        const result = calculate_itf_dynamic(mode, amount, s, a);
-        if (!result) {
-          alert('Invalid mode. Please select 1, 2, or 3.');
-          return;
-        }
-
-        const fmt = (num) => {
-          return '$ ' + num.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
-        };
-
-        const keys = [
-          '1. Pure R&D Cost (C)',
-          '2. Total Project Cost (T)',
-          '3. Industry Sponsorship (S)',
-          '4. ITF Pure R&D Funding (F_net)',
-          '5. Administrative Overhead (A)',
-          '6. Total ITF Requested'
-        ];
-        for (let i = 0; i < keys.length; i++) {
-          const val = result[keys[i]];
-          document.getElementById('res' + (i+1)).innerHTML = fmt(val);
-        }
-
-        document.getElementById('rateInfo').innerHTML =
-          `Current parameters: Sponsorship ${sponsorRate}% · Admin Rate ${adminRate}%` +
-          (mode === 1 ? ' (Mode 1: Known Pure R&D)' :
-           mode === 2 ? ' (Mode 2: Known Total Cost)' :
-           ' (Mode 3: Known ITF Requested)');
-
-        document.getElementById('result').classList.add('show');
+    const lines = groups.map(grp => {
+      const fromStr = fmtDate(grp.from) + ' (' + WEEKDAY_NAMES[grp.from.getDay()] + ')';
+      const outsideMark = grp.inContract ? '' : ' <span class="marker">*</span>';
+      if (grp.count === 1) {
+        return '<div>' + fromStr + ': ' + grp.hours + 'h' + outsideMark + '</div>';
       }
+      const toStr = fmtDate(grp.to) + ' (' + WEEKDAY_NAMES[grp.to.getDay()] + ')';
+      return '<div>' + fromStr + ' → ' + toStr + ': ' + grp.hours + 'h' +
+             outsideMark + ' (' + grp.count + ' days)</div>';
+    });
 
-      // Auto‑calculate on page load
-      window.onload = function() {
-        calculate();
-      };
-    </script>
-  </body>
+    const cycleFromStr = fmtDate(cyc.start) + ' (' + WEEKDAY_NAMES[cyc.start.getDay()] + ')';
+    const cycleToStr = fmtDate(cyc.end) + ' (' + WEEKDAY_NAMES[cyc.end.getDay()] + ')';
+
+    const tr = document.createElement('tr');
+    tr.className = 'cycle-row';
+    tr.innerHTML =
+      '<td><b>Cycle ' + (idx + 1) + ':</b> ' + cycleFromStr + ' → ' + cycleToStr + '</td>' +
+      '<td class="num">' + cycleTotal + ' h</td>' +
+      '<td><div class="daily-cell">' + lines.join('') + '</div></td>';
+    tbody.appendChild(tr);
+  }
+
+  const trTotal = document.createElement('tr');
+  trTotal.className = 'grand-total';
+  trTotal.innerHTML =
+    '<td>Grand Total (' + cycles.length + ' cycles)</td>' +
+    '<td class="num">' + grandTotal + ' h</td>' +
+    '<td></td>';
+  tbody.appendChild(trTotal);
+
+  if (note) {
+    note.textContent =
+      'Each cycle runs from the 16th of a month to the 15th of the next month. ' +
+      'Days marked with * are outside the employment period and show 0 hours. ' +
+      'Each cycle is capped at ' + cycleCap + ' hours.';
+  }
+}
+
+/* ============================================================
+   Calculator: Target Salary per Cycle
+   ============================================================ */
+function calculateRA() {
+  const startVal = document.getElementById('raStart').value;
+  const endVal   = document.getElementById('raEnd').value;
+  const salary   = Number(document.getElementById('raSalary').value);
+  const minWage  = Number(document.getElementById('raMinWage').value);
+  const weekCap  = Number(document.getElementById('raWeekCap').value);
+  const cycleCap = Number(document.getElementById('raMonthCap').value);
+  const step     = Number(document.getElementById('raStep').value);
+
+  if (!startVal || !endVal) { alert('Please select both start and end dates.'); return; }
+  const start = parseDate(startVal);
+  const end   = parseDate(endVal);
+  if (start > end) { alert('Start date must be on or before end date.'); return; }
+  if (salary <= 0 || minWage <= 0 || weekCap <= 0 || cycleCap <= 0) {
+    alert('All numeric inputs must be greater than 0.');
+    return;
+  }
+
+  const weeklyCap = Math.floor(weekCap / step) * step;
+  const pattern = buildPattern(weeklyCap, step);
+
+  /* Build day-by-day hours (contract only) */
+  const days = [];
+  let cursor = new Date(start);
+  while (cursor <= end) {
+    days.push({ date: new Date(cursor), hours: pattern[cursor.getDay()] });
+    cursor = addDays(cursor, 1);
+  }
+
+  /* Enumerate cycles and compute per-cycle salary & cap */
+  const cycles = getCycleBounds(start, end);
+  for (const cyc of cycles) {
+    cyc.salary = salary * cyc.employedDays / cyc.totalDays;
+    const capByWage = Math.floor(cyc.salary / minWage / step) * step;
+    cyc.hoursCap = Math.min(cycleCap, capByWage);
+    cyc.days = days.filter(d => d.date >= cyc.start && d.date <= cyc.end);
+    cyc.assignedHours = roundTo(cyc.days.reduce((s, d) => s + d.hours, 0), step);
+    trimCycle(cyc, step);
+  }
+
+  /* Totals */
+  const totalHours = roundTo(days.reduce((s, d) => s + d.hours, 0), step);
+  const totalSalary = cycles.reduce((s, c) => s + c.salary, 0);
+  const avgWage = totalHours > 0 ? totalSalary / totalHours : 0;
+
+  /* Rolling 7-day maximum */
+  let maxWindow = 0;
+  for (let i = 0; i < days.length; i++) {
+    let sum = 0;
+    for (let j = i; j < Math.min(i + 7, days.length); j++) sum += days[j].hours;
+    sum = roundTo(sum, step);
+    if (sum > maxWindow) maxWindow = sum;
+  }
+
+  /* Render summary */
+  document.getElementById('raPeriod').textContent =
+    fmtDate(start) + ' → ' + fmtDate(end) + ' (' + days.length + ' days)';
+  document.getElementById('raTotalSalary').textContent = fmtMoney(totalSalary);
+  document.getElementById('raTotalHours').textContent = fmtHours(totalHours);
+
+  const avgEl = document.getElementById('raAvgWage');
+  avgEl.textContent = '$ ' + avgWage.toFixed(2) + ' / hour';
+  avgEl.className = 'value ' + (avgWage >= minWage - 1e-9 ? 'ok' : 'bad');
+
+  const maxEl = document.getElementById('raMaxWindow');
+  maxEl.textContent = maxWindow + ' h (cap ' + weekCap + ' h)';
+  maxEl.className = 'value ' + (maxWindow <= weekCap + 1e-9 ? 'ok' : 'bad');
+
+  /* Cycle table */
+  const cycleBody = document.getElementById('raMonthBody');
+  cycleBody.innerHTML = '';
+  for (let i = 0; i < cycles.length; i++) {
+    const cyc = cycles[i];
+    const wage = cyc.assignedHours > 0
+      ? '$ ' + (cyc.salary / cyc.assignedHours).toFixed(2)
+      : '—';
+    const tr = document.createElement('tr');
+    tr.innerHTML =
+      '<td>Cycle ' + (i + 1) + ': ' + fmtDate(cyc.start) + ' → ' + fmtDate(cyc.end) + '</td>' +
+      '<td class="num">' + cyc.employedDays + ' / ' + cyc.totalDays + '</td>' +
+      '<td class="num">' + fmtMoney(cyc.salary) + '</td>' +
+      '<td class="num">' + cyc.hoursCap + ' h</td>' +
+      '<td class="num">' + cyc.assignedHours + ' h</td>' +
+      '<td class="num">' + wage + '</td>';
+    cycleBody.appendChild(tr);
+  }
+
+  renderRollingWindows('raWeekBody', start, end, days, step);
+  renderPayrollCycles('raCycleBody', 'raCycleNote', cycles, days, step, cycleCap);
+
+  document.getElementById('raNote').textContent =
+    'Granularity ' + step + 'h · weekly cap ' + weeklyCap + 'h (Sun off, Sat works) · ' +
+    'cycle cap ' + cycleCap + 'h · min wage $' + minWage + '/h';
+}
+
+function calculateRAAndShow() {
+  calculateRA();
+  const box = document.getElementById('raResult');
+  if (box) box.classList.add('show');
+  const btn = document.getElementById('raToggleBtn');
+  if (btn) btn.textContent = 'Hide Breakdown';
+}
+
+function toggleRA() {
+  const box = document.getElementById('raResult');
+  if (!box) return;
+  const btn = document.getElementById('raToggleBtn');
+  const period = document.getElementById('raPeriod').textContent;
+  if (period === '--') calculateRA();
+  const willShow = !box.classList.contains('show');
+  box.classList.toggle('show', willShow);
+  if (btn) btn.textContent = willShow ? 'Hide Breakdown' : 'Show Breakdown';
+}
+
+function toggleRACycles() {
+  const section = document.getElementById('raCycleSection');
+  const btn = document.getElementById('raCycleToggleBtn');
+  if (!section) return;
+  const period = document.getElementById('raPeriod').textContent;
+  if (period === '--') calculateRA();
+  const willShow = !section.classList.contains('show');
+  section.classList.toggle('show', willShow);
+  if (btn) btn.textContent = willShow
+    ? 'Hide Daily Details (16th → 15th)'
+    : 'Show Daily Details (16th → 15th)';
+}
+
+/* ============================================================
+   Calculator: Fixed Hourly Rate (cycle-based)
+   ============================================================ */
+function calculateFixedPayroll() {
+  const startVal = document.getElementById('fxStart').value;
+  const endVal   = document.getElementById('fxEnd').value;
+  const wage     = Number(document.getElementById('fxWage').value);
+  const weekCap  = Number(document.getElementById('fxWeekCap').value);
+  const cycleCap = Number(document.getElementById('fxMonthCap').value);
+  const step     = Number(document.getElementById('fxStep').value);
+
+  if (!startVal || !endVal) { alert('Please select both start and end dates.'); return; }
+  const start = parseDate(startVal);
+  const end   = parseDate(endVal);
+  if (start > end) { alert('Start date must be on or before end date.'); return; }
+  if (wage <= 0 || weekCap <= 0 || cycleCap <= 0) {
+    alert('All numeric inputs must be greater than 0.');
+    return;
+  }
+
+  const minWage = 43.1;
+  const wageOk = wage >= minWage - 1e-9;
+  const weeklyCap = Math.floor(weekCap / step) * step;
+  const pattern = buildPattern(weeklyCap, step);
+
+  /* Build day-by-day hours */
+  const days = [];
+  let cursor = new Date(start);
+  while (cursor <= end) {
+    days.push({ date: new Date(cursor), hours: pattern[cursor.getDay()] });
+    cursor = addDays(cursor, 1);
+  }
+
+  /* Cycles */
+  const cycles = getCycleBounds(start, end);
+  for (const cyc of cycles) {
+    cyc.days = days.filter(d => d.date >= cyc.start && d.date <= cyc.end);
+    cyc.assignedHours = roundTo(cyc.days.reduce((s, d) => s + d.hours, 0), step);
+    cyc.hoursCap = cycleCap;
+    trimCycle(cyc, step);
+    cyc.payroll = cyc.assignedHours * wage;
+  }
+
+  const totalHours = roundTo(days.reduce((s, d) => s + d.hours, 0), step);
+  const totalPay = totalHours * wage;
+  const cycleCount = cycles.length;
+  const avgPerCycle = cycleCount > 0 ? totalPay / cycleCount : 0;
+
+  let maxWindow = 0;
+  for (let i = 0; i < days.length; i++) {
+    let sum = 0;
+    for (let j = i; j < Math.min(i + 7, days.length); j++) sum += days[j].hours;
+    sum = roundTo(sum, step);
+    if (sum > maxWindow) maxWindow = sum;
+  }
+
+  document.getElementById('fxPeriod').textContent =
+    fmtDate(start) + ' → ' + fmtDate(end) + ' (' + days.length + ' days)';
+
+  const wageEl = document.getElementById('fxWageOut');
+  wageEl.textContent = '$ ' + wage.toFixed(2) + ' / hour' + (wageOk ? '' : ' (below legal minimum!)');
+  wageEl.className = 'value ' + (wageOk ? 'ok' : 'bad');
+
+  document.getElementById('fxTotalHours').textContent = fmtHours(totalHours);
+  document.getElementById('fxTotalPay').textContent = fmtMoney(totalPay);
+  document.getElementById('fxAvgMonthly').textContent = fmtMoney(avgPerCycle);
+
+  const maxEl = document.getElementById('fxMaxWindow');
+  maxEl.textContent = maxWindow + ' h (cap ' + weekCap + ' h)';
+  maxEl.className = 'value ' + (maxWindow <= weekCap + 1e-9 ? 'ok' : 'bad');
+
+  const cycleBody = document.getElementById('fxMonthBody');
+  cycleBody.innerHTML = '';
+  for (let i = 0; i < cycles.length; i++) {
+    const cyc = cycles[i];
+    const within = cyc.assignedHours <= cycleCap + 1e-9;
+    const tr = document.createElement('tr');
+    tr.innerHTML =
+      '<td>Cycle ' + (i + 1) + ': ' + fmtDate(cyc.start) + ' → ' + fmtDate(cyc.end) + '</td>' +
+      '<td class="num">' + cyc.employedDays + ' / ' + cyc.totalDays + '</td>' +
+      '<td class="num">' + cyc.assignedHours + ' h</td>' +
+      '<td class="num">' + cycleCap + ' h</td>' +
+      '<td class="num">' + fmtMoney(cyc.payroll) + '</td>' +
+      '<td class="num ' + (within ? 'ok' : 'bad') + '">' + (within ? '✓' : '✗') + '</td>';
+    cycleBody.appendChild(tr);
+  }
+
+  renderRollingWindows('fxWeekBody', start, end, days, step);
+  renderPayrollCycles('fxCycleBody', 'fxCycleNote', cycles, days, step, cycleCap);
+
+  document.getElementById('fxNote').textContent =
+    'Fixed wage $' + wage.toFixed(2) + '/h · granularity ' + step + 'h · weekly cap ' +
+    weeklyCap + 'h (Sun off, Sat works) · cycle cap ' + cycleCap +
+    'h · total payroll = total hours × fixed wage';
+}
+
+function calculateFixedPayrollAndShow() {
+  calculateFixedPayroll();
+  const box = document.getElementById('fxResult');
+  if (box) box.classList.add('show');
+  const btn = document.getElementById('fxToggleBtn');
+  if (btn) btn.textContent = 'Hide Breakdown';
+}
+
+function toggleFX() {
+  const box = document.getElementById('fxResult');
+  if (!box) return;
+  const btn = document.getElementById('fxToggleBtn');
+  const period = document.getElementById('fxPeriod').textContent;
+  if (period === '--') calculateFixedPayroll();
+  const willShow = !box.classList.contains('show');
+  box.classList.toggle('show', willShow);
+  if (btn) btn.textContent = willShow ? 'Hide Breakdown' : 'Show Breakdown';
+}
+
+function toggleFXCycles() {
+  const section = document.getElementById('fxCycleSection');
+  const btn = document.getElementById('fxCycleToggleBtn');
+  if (!section) return;
+  const period = document.getElementById('fxPeriod').textContent;
+  if (period === '--') calculateFixedPayroll();
+  const willShow = !section.classList.contains('show');
+  section.classList.toggle('show', willShow);
+  if (btn) btn.textContent = willShow
+    ? 'Hide Daily Details (16th → 15th)'
+    : 'Show Daily Details (16th → 15th)';
+}
+
+/* ============================================================
+   ITF Project Budget (unchanged)
+   ============================================================ */
+function calculate_itf_dynamic(mode, amount, sponsorship_rate, admin_rate) {
+  let pure_rd_cost, total_project_cost, industry_sponsorship;
+  let net_itf_funding, admin_overhead, itf_total_requested;
+
+  if (mode === 1) {
+    pure_rd_cost = amount;
+    total_project_cost = pure_rd_cost * (1 + admin_rate) / (1 + admin_rate * sponsorship_rate);
+    industry_sponsorship = total_project_cost * sponsorship_rate;
+    net_itf_funding = pure_rd_cost - industry_sponsorship;
+    admin_overhead = net_itf_funding * admin_rate;
+    itf_total_requested = net_itf_funding + admin_overhead;
+  } else if (mode === 2) {
+    total_project_cost = amount;
+    industry_sponsorship = total_project_cost * sponsorship_rate;
+    itf_total_requested = total_project_cost - industry_sponsorship;
+    net_itf_funding = itf_total_requested / (1 + admin_rate);
+    admin_overhead = net_itf_funding * admin_rate;
+    pure_rd_cost = total_project_cost - admin_overhead;
+  } else if (mode === 3) {
+    itf_total_requested = amount;
+    net_itf_funding = itf_total_requested / (1 + admin_rate);
+    admin_overhead = net_itf_funding * admin_rate;
+    total_project_cost = itf_total_requested / (1 - sponsorship_rate);
+    industry_sponsorship = total_project_cost * sponsorship_rate;
+    pure_rd_cost = total_project_cost - admin_overhead;
+  } else {
+    return null;
+  }
+
+  return {
+    '1. Pure R&D Cost (C)': pure_rd_cost,
+    '2. Total Project Cost (T)': total_project_cost,
+    '3. Industry Sponsorship (S)': industry_sponsorship,
+    '4. ITF Pure R&D Funding (F_net)': net_itf_funding,
+    '5. Administrative Overhead (A)': admin_overhead,
+    '6. Total ITF Requested': itf_total_requested
+  };
+}
+
+function calculateITF() {
+  const mode = parseInt(document.getElementById('mode').value);
+  const amount = parseFloat(document.getElementById('amount').value);
+  let sponsorRate = parseFloat(document.getElementById('sponsor').value);
+  let adminRate = parseFloat(document.getElementById('admin').value);
+
+  if (isNaN(amount) || amount <= 0) { alert('Please enter a valid base amount (greater than 0).'); return; }
+  if (isNaN(sponsorRate) || sponsorRate < 0) sponsorRate = 0;
+  if (isNaN(adminRate) || adminRate < 0) adminRate = 0;
+
+  const s = sponsorRate / 100;
+  const a = adminRate / 100;
+
+  const result = calculate_itf_dynamic(mode, amount, s, a);
+  if (!result) { alert('Invalid mode. Please select 1, 2, or 3.'); return; }
+
+  const fmt = (num) => '$ ' + num.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+
+  const keys = [
+    '1. Pure R&D Cost (C)',
+    '2. Total Project Cost (T)',
+    '3. Industry Sponsorship (S)',
+    '4. ITF Pure R&D Funding (F_net)',
+    '5. Administrative Overhead (A)',
+    '6. Total ITF Requested'
+  ];
+  for (let i = 0; i < keys.length; i++) {
+    document.getElementById('res' + (i + 1)).innerHTML = fmt(result[keys[i]]);
+  }
+
+  document.getElementById('rateInfo').innerHTML =
+    'Current parameters: Sponsorship ' + sponsorRate + '% · Admin Rate ' + adminRate + '%' +
+    (mode === 1 ? ' (Mode 1: Known Pure R&D)' :
+     mode === 2 ? ' (Mode 2: Known Total Cost)' :
+     ' (Mode 3: Known ITF Requested)');
+
+  document.getElementById('itfResult').classList.add('show');
+}
+
+/* ============================================================
+   Auto-run on page load
+   ============================================================ */
+window.addEventListener('load', function () {
+  calculateRA();
+  calculateFixedPayroll();
+  calculateITF();
+});
+</script>
+
+</body>
 </html>
